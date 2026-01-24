@@ -1,4 +1,5 @@
 <script>
+    import { page } from '$app/stores'
 	import favicon from '$lib/assets/favicon.svg';
     import counterIcon from '$lib/assets/counter-2.svg';
     import temperatureIcon from '$lib/assets/temperature_converter.svg';
@@ -9,15 +10,15 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
-<div class="x">
     <nav class="container">
         <ul class="vnav">
-            <li><a class="icon-link selected" href="/counter"><img src={counterIcon} alt="Counter"></a></li>
-            <li><a class="icon-link" href="/temperature_converter"><img src={temperatureIcon} alt="Temperature converter"></a></li>
-            <li><a class="icon-link" href="/flight_booker"><img src={flightIcon} alt="Flight booker"></a></li>
+            <li><a class="icon-link" class:selected={$page.url.pathname === '/counter'} href="/counter"><img src={counterIcon} alt="Counter"></a></li>
+            <li><a class="icon-link" class:selected={$page.url.pathname === '/temperature_converter'} href="/temperature_converter"><img src={temperatureIcon} alt="Temperature converter"></a></li>
+            <li><a class="icon-link" class:selected={$page.url.pathname === '/flight_booker'} href="/flight_booker"><img src={flightIcon} alt="Flight booker"></a></li>
         </ul>
     </nav>
-{@render children()}
+<div class="content">
+    {@render children?.()}
 </div>
 <style>
     :global(html, body){
@@ -55,16 +56,22 @@
         width: 36px;
         height: 36px;
         opacity: 0.5;
+        padding: 2px;
     }
     .icon-link img:hover,
     .icon-link.selected img{
         opacity: 1;
     }
     .icon-link.selected{
-        border: 2px solid black;
+        border: 1px solid #f0f0f0;
         border-radius: 18px;
         opacity: 1;
-        background: #dedede;
+        background: #f0f0f0;
+    }
+
+    .content{
+        margin-left: 130px;
+        padding: 1px 16px;
     }
 
 
