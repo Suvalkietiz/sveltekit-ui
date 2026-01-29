@@ -12,25 +12,26 @@
     let selected = $state(1);
     let { data, form } = $props();
 
-    function test(){
-        console.log(data.flights);
-    }
-    $effect(() => {
-        console.log("FLIGHTS: ", data.flights);
-    });
+
 
 </script>
-<div class="error">
-    {#if form?.error}
-        {form.error}
-    {/if}
-</div>
-{#if form?.success}
-    <p class="flights">Your flights: {test}</p>
-{/if}
 
+
+{#if data.flights.length > 0 && form?.success}
+    <div class="overlay">
+        <div class="popup">
+            <p>your flights: {JSON.stringify(data.flights)}</p>
+        </div>
+    </div>
+{/if}
+<!--<p>{JSON.stringify(data.flights)}</p>-->
 <div class="container">
     <form method="POST" action="?/create">
+        <div class="error">
+            {#if form?.error}
+                {form.error}
+            {/if}
+        </div>
         <select bind:value={selected}>
             {#each types as type (type.id)}
                 <option value={type.id}>
@@ -38,16 +39,37 @@
                 </option>
             {/each}
         </select>
-        <input name="from" type="date">
-        <input name="to" type="date">
+        <input name="from" type="date" max="01/01/4026">
+        {#if selected === 1}
+            <input name="to" type="date" max="01/01/4026">
+        {/if}
         <button class="styling">Submit</button>
     </form>
 </div>
 
 <style>
+    .overlay{
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .popup{
+        max-width: 80%;
+        background: white;
+        border-radius: 32px;
+        overflow: hidden;
+        padding: 32px;
+    }
+
+
     .error {
         color: red;
         font-weight: 600;
+        font-size: 0.5em;
+        margin-bottom: 20px;
     }
     .container{
         min-height: 100vh;
@@ -119,7 +141,7 @@
         transform: translate(0.2em, 0.2em);
         box-shadow: inset 2px 2px 2px #C00000;
     }
-    button.styling:active::before{
+    button.styling:active::before {
         transform: translate3d(-0.15em, 0.05em, -0.1em);
     }
 </style>
