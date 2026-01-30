@@ -20,7 +20,6 @@ export function getFlights(userid){
 
 
 export function createFlight(userId, from, to){
-    console.log("inside createFlight");
     const today = new Date();
     const todayString = today.toISOString().slice(0, 10);
     if(from === '')
@@ -31,9 +30,6 @@ export function createFlight(userId, from, to){
     const formattedFrom = Date.parse(from + "T00:00:00Z");
     const formattedTo = Date.parse(to + "T00:00:00Z");
 
-    console.log("To = ", to, " From = ", from);
-    console.log("FormattedTo = ", formattedTo, " FormattedFrom = ", formattedFrom);
-    console.log("Today = ", todayString);
 
     if(formattedFrom>formattedTo){
         throw new Error('Your departure date must be earlier than your return date!')
@@ -56,5 +52,6 @@ export function createFlight(userId, from, to){
         from: formattedFrom,
         to: formattedTo
     });
+    flights.sort((a, b) => a.from - b.from);
     db.set(userId, flights);
 }

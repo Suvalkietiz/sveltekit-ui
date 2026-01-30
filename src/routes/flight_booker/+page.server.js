@@ -1,7 +1,6 @@
 import { fail } from '@sveltejs/kit'
 import * as db from "$lib/server/database.js";
 export function load({ cookies }){
-    console.log("Whats up");
     let id = cookies.get('userid');
     if(!id){
         id = crypto.randomUUID();

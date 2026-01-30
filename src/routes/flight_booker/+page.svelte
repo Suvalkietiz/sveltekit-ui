@@ -1,4 +1,5 @@
 <script>
+    import { goto } from '$app/navigation';
     let types = [
         {
             id: 1,
@@ -12,7 +13,25 @@
     let selected = $state(1);
     let { data, form } = $props();
 
+    function timeConverter(UNIX_timestamp){
+        if(UNIX_timestamp === null || isNaN(UNIX_timestamp)){
+            return null;
+        }
+        return new Date(UNIX_timestamp);
+    }
 
+    function getFlightStatus(from, to){
+        console.log("from = " + from + " date now = " + Date.now() + " to = " + to);
+        if(from > Date.now() && (to > Date.now() || (isNaN(to) || to === null)) ){
+            return `scheduled`;
+        } else if(from < Date.now() && (to > Date.now() || (isNaN(to) || to === null)) ){
+            return `in-progress`
+        } else if(from < Date.now() && (to < Date.now() || (isNaN(to) || to === null)) ){
+            return `completed`
+        } else {
+            return `undefined`;
+        }
+    }
 
 </script>
 
@@ -20,7 +39,36 @@
 {#if data.flights.length > 0 && form?.success}
     <div class="overlay">
         <div class="popup">
-            <p>your flights: {JSON.stringify(data.flights)}</p>
+            <h1>Success! Your flight is added to the list</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Departure</th>
+                        <th>Return</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {#each data.flights as flight}
+                    <tr class="{getFlightStatus(flight.from, flight.to)}">
+                        <td>
+                            {#if flight.to === null || isNaN(flight.to) }
+                                One way
+                            {:else}
+                                Round trip
+                            {/if}
+                        </td>
+                        <td>
+                            {timeConverter(flight.from)}
+                        </td>
+                        <td>
+                            {timeConverter(flight.to)}
+                        </td>
+                    </tr>
+                {/each}
+                </tbody>
+            </table>
+            <button onclick={() => goto('/flight_booker')}>Close</button>
         </div>
     </div>
 {/if}
@@ -43,7 +91,9 @@
         {#if selected === 1}
             <input name="to" type="date" max="01/01/4026">
         {/if}
-        <button class="styling">Submit</button>
+        {#if !(data.flights.length > 0 && form?.success)}
+            <button class="styling">Submit</button>
+        {/if}
     </form>
 </div>
 
@@ -53,15 +103,26 @@
         inset: 0;
         background: rgba(0, 0, 0, 0.5);
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
+        transform: translateZ(0);
+        transform-style: flat;
+        overflow-y: auto;
+        padding-top: 40px;
     }
     .popup{
-        max-width: 80%;
         background: white;
         border-radius: 32px;
-        overflow: hidden;
         padding: 32px;
+    }
+    .completed{
+        color: green;
+    }
+    .scheduled{
+        color: red;
+    }
+    .in-progress{
+        color: orange;
     }
 
 
