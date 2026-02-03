@@ -21,12 +21,13 @@
     }
 
     function getFlightStatus(from, to){
-        console.log("from = " + from + " date now = " + Date.now() + " to = " + to);
-        if(from > Date.now() && (to > Date.now() || (isNaN(to) || to === null)) ){
+        const midnight = new Date().setHours(2, 0, 0, 0); // Caution. if you in different time zone = bug
+        console.log("from = " + from + " date now = " + Date.now() + " to = " + to + " midnight = " + midnight);
+        if(from > midnight && (to > midnight || (isNaN(to) || to === null)) ){
             return `scheduled`;
-        } else if(from < Date.now() && (to > Date.now() || (isNaN(to) || to === null)) ){
+        } else if(from <= midnight && (to >= midnight || (isNaN(to) || to === null)) ){
             return `in-progress`
-        } else if(from < Date.now() && (to < Date.now() || (isNaN(to) || to === null)) ){
+        } else if(from < midnight && (to < midnight || (isNaN(to) || to === null)) ){
             return `completed`
         } else {
             return `undefined`;
@@ -68,7 +69,13 @@
                 {/each}
                 </tbody>
             </table>
-            <button onclick={() => goto('/flight_booker')}>Close</button>
+            <div class="legend">
+                Legend:
+                <div class="completed">completed</div>
+                <div class="in-progress">in-progress</div>
+                <div class="scheduled">coming soon</div>
+            </div>
+            <button style="display: block" onclick={() => goto('/flight_booker')}>Close</button>
         </div>
     </div>
 {/if}
@@ -98,6 +105,11 @@
 </div>
 
 <style>
+    .legend{
+        display: flex;
+        gap: 12px;
+    }
+
     .overlay{
         position: fixed;
         inset: 0;

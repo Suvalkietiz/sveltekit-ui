@@ -15,7 +15,7 @@ export function getFlights(userid){
             db.set(userid, flights);
         });
     }
-    return db.get(userid);
+    return db.get(userid) ?? [];
 }
 
 
