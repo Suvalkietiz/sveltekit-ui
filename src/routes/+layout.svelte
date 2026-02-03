@@ -4,6 +4,8 @@
     import counterIcon from '$lib/assets/counter-2.svg';
     import temperatureIcon from '$lib/assets/temperature_converter.svg';
     import flightIcon from '$lib/assets/flight_booker.svg';
+    import bucketIcon from '$lib/assets/bucket.svg';
+    import documentIcon from '$lib/assets/document.svg';
 	let { children } = $props();
 </script>
 
@@ -15,6 +17,8 @@
             <li><a class="icon-link" class:selected={$page.url.pathname === '/counter'} href="/counter"><img src={counterIcon} alt="Counter"></a></li>
             <li><a class="icon-link" class:selected={$page.url.pathname === '/temperature_converter'} href="/temperature_converter"><img src={temperatureIcon} alt="Temperature converter"></a></li>
             <li><a class="icon-link" class:selected={$page.url.pathname === '/flight_booker'} href="/flight_booker"><img src={flightIcon} alt="Flight booker"></a></li>
+            <li><a class="icon-link" class:selected={$page.url.pathname === '/crud'} href="/crud"><img src={documentIcon} alt="Crud functions"></a></li>
+            <li><a class="icon-link" class:selected={$page.url.pathname === '/canvas'} href="/canvas"><img src={bucketIcon} alt="Canvas function"></a></li>
         </ul>
     </nav>
 <div class="content">
